@@ -2,825 +2,1689 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="GRETI - Global Review of Educational Technology and Innovation. An academic journal project focused on education, technology and innovation.">
+  <title>GRETI | Global Review of Educational Technology and Innovation</title>
 
-<meta name="keywords" content="GRETI, educational technology, digital learning, artificial intelligence, pedagogy, scientific journal">
+  <meta name="description" content="Global Review of Educational Technology and Innovation (GRETI) is an academic journal focused on educational technology, digital learning and innovation in education.">
 
-<meta name="author" content="GRETI Editorial Office">
+  <meta name="keywords" content="GRETI, educational technology, education, innovation, digital learning, academic journal">
 
-<title>GRETI | Global Review of Educational Technology and Innovation</title>
+  <meta name="author" content="Goyibnazar Abdurashidov">
 
-<style>
-:root {
- --navy:#102b46;
- --blue:#176b9b;
- --gold:#c8a45d;
- --light:#f3f6fa;
- --ink:#25374a;
- --muted:#68798b;
-}
+  <style>
+    :root {
+      --navy: #10243e;
+      --navy-light: #19385d;
+      --blue: #245b91;
+      --gold: #d6a84f;
+      --gold-light: #f4e6c8;
+      --white: #ffffff;
+      --light: #f4f7fb;
+      --text: #253247;
+      --muted: #66758a;
+      --border: #e1e7ef;
+      --shadow: 0 12px 35px rgba(16, 36, 62, 0.08);
+    }
 
-* {
- box-sizing:border-box;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-html {
- scroll-behavior:smooth;
-}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
 
-body {
- margin:0;
- font-family:Arial,sans-serif;
- color:var(--ink);
- background:#fff;
- line-height:1.7;
-}
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
 
-header {
- background:var(--navy);
- color:white;
-}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-.top {
- max-width:1200px;
- margin:auto;
- padding:22px 25px;
-}
+    .container {
+      width: min(1160px, 92%);
+      margin: auto;
+    }
 
-.brand {
- display:flex;
- align-items:center;
- gap:15px;
-}
+    /* HEADER */
 
-.logo {
- width:58px;
- height:58px;
- border:2px solid var(--gold);
- border-radius:50%;
- display:grid;
- place-items:center;
- font-size:25px;
- font-weight:bold;
- color:white;
-}
+    header {
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+    }
 
-.brand h1 {
- font-size:29px;
- margin:0;
- letter-spacing:4px;
-}
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
 
-.brand p {
- margin:0;
- font-size:10px;
- letter-spacing:1.5px;
- color:#c9d8e5;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
 
-nav {
- display:flex;
- align-items:center;
- gap:18px;
- flex-wrap:wrap;
- margin-top:22px;
- border-top:1px solid #ffffff25;
- padding-top:15px;
-}
+    .brand-mark {
+      width: 47px;
+      height: 47px;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -1px;
+    }
 
-nav a {
- color:white;
- text-decoration:none;
- font-size:13px;
-}
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      line-height: 1.2;
+    }
 
-nav a:hover {
- color:#e8c477;
-}
+    .brand-subtitle {
+      display: block;
+      font-size: 9px;
+      color: #d6dfeb;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
 
-select {
- padding:8px;
- border-radius:5px;
- border:0;
- margin-left:auto;
-}
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+    }
 
-.hero {
- background:linear-gradient(115deg,#102b46,#175c83);
- color:white;
- padding:90px 22px;
-}
+    nav a {
+      color: #e6edf5;
+      font-size: 12px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
 
-.hero-inner {
- max-width:1100px;
- margin:auto;
-}
+    nav a:hover {
+      color: var(--gold);
+    }
 
-.eyebrow {
- color:#c8a45d;
- letter-spacing:3px;
- font-size:12px;
- font-weight:bold;
-}
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.35);
+      color: white;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-size: 21px;
+      cursor: pointer;
+    }
 
-.hero h2 {
- font-size:clamp(32px,5vw,55px);
- line-height:1.2;
- max-width:850px;
- margin:18px 0;
-}
+    /* HERO */
 
-.hero p {
- color:#d9e5ef;
- max-width:700px;
- font-size:17px;
-}
+    .hero {
+      background:
+        linear-gradient(115deg, rgba(10,29,51,0.97), rgba(25,56,93,0.91)),
+        radial-gradient(circle at 80% 20%, #4976a4, transparent 45%);
+      color: white;
+      padding: 105px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
 
-.actions {
- display:flex;
- gap:13px;
- flex-wrap:wrap;
- margin-top:28px;
-}
+    .hero::after {
+      content: "GRETI";
+      position: absolute;
+      right: -25px;
+      bottom: -85px;
+      font-size: clamp(130px, 25vw, 330px);
+      font-weight: 900;
+      color: rgba(255,255,255,0.035);
+      pointer-events: none;
+    }
 
-.btn {
- padding:12px 21px;
- border-radius:4px;
- text-decoration:none;
- font-weight:bold;
- font-size:13px;
- display:inline-block;
-}
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+    }
 
-.primary {
- background:var(--gold);
- color:#172e45;
-}
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
 
-.secondary {
- border:1px solid #fff;
- color:white;
-}
+    .hero h1 {
+      font-size: clamp(35px, 5vw, 62px);
+      line-height: 1.12;
+      margin-bottom: 23px;
+      max-width: 850px;
+    }
 
-.container {
- max-width:1100px;
- margin:auto;
- padding:65px 24px;
-}
+    .hero p {
+      color: #dce6f1;
+      max-width: 730px;
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
 
-.section-title {
- font-size:29px;
- color:var(--navy);
- margin:0 0 12px;
-}
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
 
-.lead {
- color:var(--muted);
- max-width:780px;
-}
+    .btn {
+      display: inline-block;
+      padding: 13px 23px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      transition: 0.2s;
+    }
 
-.grid {
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:20px;
- margin-top:28px;
-}
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
 
-.card {
- padding:25px;
- background:#fff;
- border:1px solid #e3e9ef;
- border-radius:7px;
- box-shadow:0 3px 12px #102b4608;
-}
+    .btn-gold:hover {
+      background: #e8bd6b;
+      transform: translateY(-2px);
+    }
 
-.card h3 {
- color:var(--blue);
- margin-top:0;
- font-size:17px;
-}
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.55);
+      color: white;
+    }
 
-.card p {
- font-size:14px;
- color:var(--muted);
- margin-bottom:7px;
-}
+    .btn-outline:hover {
+      background: white;
+      color: var(--navy);
+    }
 
-.number {
- font-size:25px;
- color:var(--gold);
- font-weight:bold;
-}
+    /* STATUS STRIP */
 
-.soft {
- background:var(--light);
-}
+    .status-strip {
+      background: #fffaf0;
+      border-bottom: 1px solid #f0dfbb;
+      padding: 15px 0;
+    }
 
-.notice {
- padding:20px;
- background:#fff8e9;
- border-left:4px solid var(--gold);
- font-size:14px;
- margin-top:25px;
-}
+    .status-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #76551c;
+      font-size: 13px;
+    }
 
-.two {
- display:grid;
- grid-template-columns:1.3fr 1fr;
- gap:45px;
- align-items:start;
-}
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
 
-.link {
- color:var(--blue);
- font-weight:bold;
- text-decoration:none;
-}
+    /* GENERAL SECTIONS */
 
-.link:hover {
- text-decoration:underline;
-}
+    section {
+      padding: 78px 0;
+    }
 
-.month {
- text-align:center;
-}
+    section.soft {
+      background: var(--light);
+    }
 
-.month h3 {
- color:var(--navy);
-}
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 35px;
+    }
 
-.month p {
- color:var(--gold);
- font-weight:bold;
-}
+    .section-heading .eyebrow {
+      color: var(--blue);
+      margin-bottom: 9px;
+    }
 
-footer {
- background:#0b2035;
- color:#d3dfeb;
- padding:45px 24px;
-}
+    .section-title {
+      color: var(--navy);
+      font-size: clamp(27px, 3vw, 38px);
+      line-height: 1.25;
+      margin-bottom: 15px;
+    }
 
-.footer-inner {
- max-width:1100px;
- margin:auto;
-}
+    .lead {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 850px;
+    }
 
-footer h2 {
- color:white;
- letter-spacing:3px;
-}
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
 
-footer a {
- color:#e8c477;
- text-decoration:none;
-}
+    .grid.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
 
-footer p {
- font-size:14px;
-}
+    .grid.four {
+      grid-template-columns: repeat(4, 1fr);
+    }
 
-footer small {
- color:#a9bacb;
-}
+    .card {
+      background: white;
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      height: 100%;
+    }
 
-@media(max-width:700px) {
- nav {
-  gap:13px;
- }
+    .card h3 {
+      color: var(--navy);
+      font-size: 17px;
+      margin-bottom: 11px;
+    }
 
- select {
-  margin-left:0;
- }
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
 
- .hero {
-  padding:60px 22px;
- }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: var(--gold-light);
+      color: var(--navy);
+      font-size: 20px;
+      margin-bottom: 17px;
+    }
 
- .two {
-  grid-template-columns:1fr;
- }
+    .text-block {
+      max-width: 900px;
+    }
 
- .brand h1 {
-  font-size:24px;
- }
+    .text-block p {
+      margin-bottom: 15px;
+      color: var(--muted);
+    }
 
- .brand p {
-  font-size:8px;
- }
-}
-</style>
+    .text-block h3 {
+      color: var(--navy);
+      margin: 25px 0 9px;
+      font-size: 18px;
+    }
+
+    .text-block ul,
+    .text-block ol {
+      padding-left: 23px;
+      margin: 12px 0 20px;
+      color: var(--muted);
+    }
+
+    .text-block li {
+      margin-bottom: 8px;
+    }
+
+    .notice {
+      background: #fffaf0;
+      border-left: 4px solid var(--gold);
+      padding: 18px 22px;
+      margin-top: 25px;
+      color: #76551c;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--gold-light);
+      color: #76551c;
+      border-radius: 30px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* PROFILE */
+
+    .profile-card {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-placeholder {
+      width: 100px;
+      height: 100px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .profile-card h3 {
+      color: var(--navy);
+      font-size: 21px;
+      margin-bottom: 5px;
+    }
+
+    .profile-role {
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 13px;
+    }
+
+    /* FREQUENCY */
+
+    .frequency-box {
+      background: var(--navy);
+      color: white;
+      padding: 35px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .frequency-box h3 {
+      font-size: 25px;
+      margin-bottom: 7px;
+    }
+
+    .frequency-number {
+      color: var(--gold);
+      font-size: 58px;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #0b1a2d;
+      color: #d7e0eb;
+      padding: 55px 0 22px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 35px;
+      padding-bottom: 35px;
+    }
+
+    footer h3 {
+      color: white;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    footer p,
+    footer a {
+      font-size: 13px;
+      color: #aebdce;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #8fa1b6;
+    }
+
+    /* BACK TO TOP */
+
+    .back-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 50%;
+      font-size: 21px;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+      z-index: 900;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1050px) {
+      nav {
+        gap: 10px;
+      }
+
+      nav a {
+        font-size: 11px;
+      }
+
+      .grid.four {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 850px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        max-height: 75vh;
+        overflow-y: auto;
+        border-top: 1px solid rgba(255,255,255,0.12);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      nav a {
+        font-size: 14px;
+      }
+
+      .grid,
+      .grid.two {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .hero {
+        padding: 75px 0;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .grid,
+      .grid.two,
+      .grid.four {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card {
+        flex-direction: column;
+      }
+
+      .frequency-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-subtitle {
+        font-size: 8px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .status-inner {
+        align-items: flex-start;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-<div class="top">
-
-<div class="brand">
-<div class="logo">G</div>
-<div>
-<h1>GRETI</h1>
-<p>GLOBAL REVIEW OF EDUCATIONAL TECHNOLOGY AND INNOVATION</p>
-</div>
-</div>
-
-<nav>
-<a href="#home" data-en="Home" data-ru="Главная" data-uz="Bosh sahifa">Home</a>
-<a href="#about" data-en="About" data-ru="О журнале" data-uz="Jurnal haqida">About</a>
-<a href="#scope" data-en="Aims & Scope" data-ru="Тематика" data-uz="Yo‘nalishlar">Aims & Scope</a>
-<a href="#review" data-en="Peer Review" data-ru="Рецензирование" data-uz="Taqriz">Peer Review</a>
-<a href="#ethics" data-en="Ethics" data-ru="Этика" data-uz="Etika">Ethics</a>
-<a href="#editorial" data-en="Editorial Team" data-ru="Редакция" data-uz="Tahririyat">Editorial Team</a>
-<a href="#frequency" data-en="Publication Frequency" data-ru="Периодичность" data-uz="Nashr davriyligi">Publication Frequency</a>
-<a href="#authors" data-en="For Authors" data-ru="Авторам" data-uz="Mualliflar uchun">For Authors</a>
-<a href="#submission" data-en="Submit Manuscript" data-ru="Отправить статью" data-uz="Maqola yuborish">Submit Manuscript</a>
-<a href="#contact" data-en="Contact" data-ru="Контакты" data-uz="Aloqa">Contact</a>
-
-<select id="language" onchange="changeLanguage()">
-<option value="en">English</option>
-<option value="ru">Русский</option>
-<option value="uz">O‘zbekcha</option>
-</select>
-</nav>
-
-</div>
-</header>
-
-<!-- HOME -->
-
-<section class="hero" id="home">
-<div class="hero-inner">
-
-<div class="eyebrow">INTERNATIONAL SCHOLARLY JOURNAL</div>
-
-<h2>
-Research. Education. Technology. Innovation.
-</h2>
-
-<p>
-A scholarly platform dedicated to advancing educational research,
-digital transformation and innovative approaches to teaching and learning.
-</p>
-
-<div class="actions">
-<a class="btn primary" href="#authors">Author Information</a>
-<a class="btn secondary" href="#about">Explore the Journal</a>
-</div>
-
-</div>
-</section>
-
-<!-- ABOUT -->
-
-<section class="container" id="about">
-
-<div class="two">
-
-<div>
-<div class="eyebrow">ABOUT GRETI</div>
-<h2 class="section-title">About the Journal</h2>
-
-<p class="lead">
-GRETI (Global Review of Educational Technology and Innovation)
-is an academic journal project focused on educational technology,
-digital learning, artificial intelligence and innovative pedagogy.
-</p>
-
-<p class="lead">
-The journal aims to provide a scholarly platform for researchers,
-educators and practitioners to exchange original research,
-academic ideas and evidence-based educational practices.
-</p>
-</div>
-
-<div class="card">
-<div class="number">GRETI</div>
-<h3>Global Review of Educational Technology and Innovation</h3>
-<p>International scholarly journal project</p>
-<p>Languages: English, Russian and Uzbek</p>
-<p>Format: Electronic publication</p>
-<p>Planned frequency: Monthly</p>
-</div>
-
-</div>
-
-<div class="notice">
-GRETI is currently in the establishment stage.
-ISSN registration, editorial appointments, peer-review operations
-and publication services will be announced only after they are formally established.
-</div>
-
-</section>
-
-<!-- AIMS AND SCOPE -->
-
-<section class="soft" id="scope">
-<div class="container">
-
-<div class="eyebrow">RESEARCH AREAS</div>
-<h2 class="section-title">Aims and Scope</h2>
-
-<p class="lead">
-GRETI plans to cover the following areas of educational research and innovation.
-</p>
-
-<div class="grid">
-
-<div class="card">
-<h3>01 · Educational Technology</h3>
-<p>Digital tools, technology-enhanced teaching and learning environments.</p>
-</div>
-
-<div class="card">
-<h3>02 · Artificial Intelligence</h3>
-<p>AI applications, ethics and responsible use of artificial intelligence in education.</p>
-</div>
-
-<div class="card">
-<h3>03 · Digital Learning</h3>
-<p>Online learning, distance education and digital literacy.</p>
-</div>
-
-<div class="card">
-<h3>04 · Innovative Pedagogy</h3>
-<p>Modern teaching methods, curriculum development and assessment.</p>
-</div>
-
-<div class="card">
-<h3>05 · STEM Education</h3>
-<p>Science, technology, engineering and mathematics education.</p>
-</div>
-
-<div class="card">
-<h3>06 · Educational Management</h3>
-<p>Education policy, leadership, quality assurance and institutional development.</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- PEER REVIEW -->
-
-<section class="container" id="review">
-
-<div class="eyebrow">QUALITY AND INTEGRITY</div>
-<h2 class="section-title">Peer Review Policy</h2>
-
-<p class="lead">
-GRETI plans to establish an independent and transparent peer-review process.
-The intended model is double-anonymous peer review, subject to formal adoption
-and implementation by the editorial office.
-</p>
-
-<div class="grid">
-
-<div class="card">
-<h3>Editorial Screening</h3>
-<p>Submissions will be checked for relevance, completeness and basic scholarly standards.</p>
-</div>
-
-<div class="card">
-<h3>Independent Evaluation</h3>
-<p>Qualified reviewers will assess originality, methodology, relevance and academic contribution.</p>
-</div>
-
-<div class="card">
-<h3>Editorial Decision</h3>
-<p>Editorial decisions and revision requirements will be communicated to authors through the journal system.</p>
-</div>
-
-</div>
-
-<div class="notice">
-The peer-review process is planned and is not yet operational.
-</div>
-
-</section>
-<a href="#open-access">Open Access</a>
-<!-- PUBLICATION ETHICS -->
-
-<section class="soft" id="ethics">
-<div class="container">
-
-<div class="eyebrow">RESPONSIBLE PUBLISHING</div>
-<h2 class="section-title">Publication Ethics</h2>
-
-<p class="lead">
-GRETI intends to adopt recognized publication-ethics principles
-and clear editorial procedures.
-</p>
-
-<div class="grid">
-
-<div class="card">
-<h3>Originality</h3>
-<p>Authors will be expected to submit original work and disclose prior publication.</p>
-</div>
-
-<div class="card">
-<h3>Research Integrity</h3>
-<p>Research must be conducted and reported honestly and responsibly.</p>
-</div>
-
-<div class="card">
-<h3>Conflicts of Interest</h3>
-<p>Authors, reviewers and editors should disclose relevant competing interests.</p>
-</div>
-
-<div class="card">
-<h3>Corrections and Retractions</h3>
-<p>Procedures for corrections, complaints and retractions will be established.</p>
-</div>
-
-</div>
-
-<div class="notice">
-The journal's formal publication ethics policy is being developed.
-</div>
-
-</div>
-</section>
-
-<section class="container" id="open-access">
-<div class="eyebrow">OPEN SCHOLARLY COMMUNICATION</div>
-<h2 class="section-title">Open Access Policy</h2>
-
-<p class="lead">
-GRETI plans to adopt an open access publishing model to support
-the wide dissemination of scholarly research and educational innovation.
-</p>
-
-<div class="grid">
-
-<div class="card">
-<h3>Free Access</h3>
-<p>Published articles are planned to be freely accessible to readers without subscription fees.</p>
-</div>
-
-<div class="card">
-<h3>Research Visibility</h3>
-<p>The journal aims to make scholarly research more accessible to researchers, educators and students.</p>
-</div>
-
-<div class="card">
-<h3>Author Rights</h3>
-<p>Copyright and licensing arrangements will be clearly specified before publication begins.</p>
-</div>
-
-</div>
-
-<div class="notice">
-The formal open access policy and applicable licensing terms
-will be announced before the journal begins publishing.
-</div>
-</section>
-
-<!-- FOUNDER -->
-
-<section class="container" id="founder">
-
-<div class="eyebrow">JOURNAL FOUNDER</div>
-<h2 class="section-title">About the Founder</h2>
-
-<div class="card">
-
-<h3>Goyibnazar Abdurashidov</h3>
-
-<p><strong>Full name:</strong> Abdurashidov G‘oyibnazar Abduvohid o‘g‘li</p>
-
-<p><strong>Position:</strong> Informatics Teacher</p>
-
-<p><strong>Institution:</strong> Erkin Vohidov Creative School, Uzbekistan</p>
-
-<p><strong>Role:</strong> Founder &amp; Publisher of GRETI</p>
-
-<p><strong>Editorial Position:</strong> Managing Editor</p>
-
-<p><strong>Email:</strong>
-<a href="mailto:agoyibnazar31@gmail.com">
-agoyibnazar31@gmail.com
-</a>
-</p>
-
-</div>
-</section>
-
-<!-- EDITORIAL TEAM -->
-
-<section class="soft" id="editorial">
-<div class="container">
-
-<div class="eyebrow">OUR EDITORIAL TEAM</div>
-<h2 class="section-title">Editorial Team</h2>
-
-<p class="lead">
-The editorial structure of GRETI is currently being established.
-</p>
-
-<div class="grid">
-
-<div class="card">
-<h3>Goyibnazar Abdurashidov</h3>
-<p><strong>Founder &amp; Publisher</strong></p>
-<p><strong>Managing Editor</strong></p>
-<p>Erkin Vohidov Creative School, Uzbekistan</p>
-<p>
-<a class="link" href="mailto:agoyibnazar31@gmail.com">
-agoyibnazar31@gmail.com
-</a>
-</p>
-</div>
-
-<div class="card">
-<h3>Editor-in-Chief</h3>
-<p>To be appointed.</p>
-<p>The position will be announced after formal appointment and consent.</p>
-</div>
-
-</div>
-
-<div class="notice">
-The international editorial board is currently being formed.
-Editorial appointments will be published only after confirmation and consent.
-</div>
-
-</div>
-</section>
-
-<!-- PUBLICATION FREQUENCY -->
-
-<section class="container" id="frequency">
-
-<div class="eyebrow">PUBLICATION SCHEDULE</div>
-<h2 class="section-title">Publication Frequency</h2>
-
-<p class="lead">
-GRETI plans to publish one issue every month,
-with twelve issues per year after its official launch.
-</p>
-
-<div class="grid">
-
-<div class="card month"><h3>January</h3><p>Issue 1</p></div>
-<div class="card month"><h3>February</h3><p>Issue 2</p></div>
-<div class="card month"><h3>March</h3><p>Issue 3</p></div>
-<div class="card month"><h3>April</h3><p>Issue 4</p></div>
-<div class="card month"><h3>May</h3><p>Issue 5</p></div>
-<div class="card month"><h3>June</h3><p>Issue 6</p></div>
-<div class="card month"><h3>July</h3><p>Issue 7</p></div>
-<div class="card month"><h3>August</h3><p>Issue 8</p></div>
-<div class="card month"><h3>September</h3><p>Issue 9</p></div>
-<div class="card month"><h3>October</h3><p>Issue 10</p></div>
-<div class="card month"><h3>November</h3><p>Issue 11</p></div>
-<div class="card month"><h3>December</h3><p>Issue 12</p></div>
-
-</div>
-
-<div class="notice">
-Planned publication frequency: monthly (12 issues per year).
-Actual publication will begin only after the journal's official launch
-and establishment of its editorial and publishing processes.
-</div>
-
-</section>
-
-<!-- AUTHORS -->
-
-<section class="soft" id="authors">
-<div class="container">
-
-<div class="eyebrow">AUTHOR INFORMATION</div>
-<h2 class="section-title">Information for Authors</h2>
-
-<p class="lead">
-Detailed manuscript formatting requirements, submission instructions
-and publication policies are being prepared.
-</p>
-
-<div class="grid">
-
-<div class="card">
-<h3>Manuscript Preparation</h3>
-<p>Author guidelines and manuscript templates are being developed.</p>
-</div>
-
-<div class="card">
-<h3>Submission Requirements</h3>
-<p>Submission instructions and required declarations will be announced later.</p>
-</div>
-
-<div class="card">
-<h3>Editorial Process</h3>
-<p>The journal's editorial and peer-review procedures are being established.</p>
-</div>
-
-</div>
-
-<div class="notice">
-Manuscript submission is not yet open.
-Please do not send manuscripts until an official submission channel
-and editorial process have been announced.
-</div>
-
-</div>
-</section>
-
-<!-- SUBMISSION -->
-
-<section class="container" id="submission">
-
-<div class="eyebrow">MANUSCRIPT SUBMISSION</div>
-<h2 class="section-title">Submit Your Manuscript</h2>
-
-<p class="lead">
-GRETI is preparing its manuscript submission and editorial management system.
-</p>
-
-<div class="notice">
-Manuscript submission is currently closed.
-The official submission system will be announced after the journal's
-editorial policies and review procedures have been formally established.
-</div>
-
-<p>
-For general enquiries:
-<a class="link" href="mailto:agoyibnazar31@gmail.com">
-Contact the Editorial Office
-</a>
-</p>
-
-</section>
-
-<!-- CONTACT -->
-
-<section class="soft" id="contact">
-<div class="container">
-
-<div class="eyebrow">GET IN TOUCH</div>
-<h2 class="section-title">Contact the Editorial Office</h2>
-
-<p>GRETI — Global Review of Educational Technology and Innovation</p>
-
-<p>
-<strong>Editorial email:</strong>
-<a class="link" href="mailto:agoyibnazar31@gmail.com">
-agoyibnazar31@gmail.com
-</a>
-</p>
-
-<p><strong>Founder &amp; Publisher:</strong> Goyibnazar Abdurashidov</p>
-
-<p><strong>Managing Editor:</strong> Goyibnazar Abdurashidov</p>
-
-<p><strong>Website:</strong> ijdei-journal.com (domain connection pending)</p>
-
-</div>
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-<div class="footer-inner">
-
-<h2>GRETI</h2>
-
-<p>Global Review of Educational Technology and Innovation</p>
-
-<p>Education · Technology · Innovation</p>
-
-<p>Founder &amp; Publisher: Goyibnazar Abdurashidov</p>
-
-<p>Managing Editor: Goyibnazar Abdurashidov</p>
-
-<p>Editor-in-Chief: To be appointed</p>
-
-<p>
-<a href="#home">Back to Top ↑</a>
-</p>
-
-<small>
-© GRETI. All rights reserved.
-Journal establishment in progress.
-</small>
-
-</div>
-</footer>
-
-<script>
-function changeLanguage() {
- const lang = document.getElementById('language').value;
-
- document.querySelectorAll('[data-' + lang + ']').forEach(el => {
-  el.textContent = el.getAttribute('data-' + lang);
- });
-
- document.documentElement.lang = lang;
-}
-</script>
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
+
+      <a href="#home" class="brand">
+        <div class="brand-mark">G</div>
+        <div>
+          <div class="brand-name">GRETI</div>
+          <span class="brand-subtitle">GLOBAL REVIEW OF EDUCATIONAL TECHNOLOGY AND INNOVATION</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">☰</button>
+
+      <nav id="mainNav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#aims">Aims & Scope</a>
+        <a href="#authors">For Authors</a>
+        <a href="#policies">Policies</a>
+        <a href="#editorial">Editorial Team</a>
+        <a href="#issues">Issues</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+
+          <div class="eyebrow">Academic Journal · Education · Innovation</div>
+
+          <h1>Global Review of Educational Technology and Innovation</h1>
+
+          <p>
+            GRETI is an academic journal being developed to support research,
+            innovation and knowledge exchange in educational technology,
+            digital learning and contemporary educational practice.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#about" class="btn btn-gold">Explore the Journal</a>
+            <a href="#authors" class="btn btn-outline">Information for Authors</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- STATUS -->
+    <div class="status-strip">
+      <div class="container status-inner">
+        <span class="status-dot"></span>
+        <span>
+          <strong>Journal establishment in progress.</strong>
+          The first issue has not yet been published. Manuscript submissions are not currently open.
+        </span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">About GRETI</div>
+          <h2 class="section-title">About the Journal</h2>
+          <p class="lead">
+            An emerging scholarly platform for research and discussion
+            on the changing landscape of education and technology.
+          </p>
+        </div>
+
+        <div class="text-block">
+          <p>
+            The Global Review of Educational Technology and Innovation (GRETI)
+            is an academic journal initiative focused on the relationship
+            between education, technology, research and innovation.
+          </p>
+
+          <p>
+            The journal is being developed to provide a platform for researchers,
+            educators, teachers, academic professionals and practitioners to
+            share research findings, theoretical discussions and practical
+            experiences in the field of education.
+          </p>
+
+          <p>
+            GRETI intends to encourage responsible scholarly communication,
+            transparent editorial practices and the dissemination of
+            educational research.
+          </p>
+        </div>
+
+        <div class="notice">
+          GRETI is currently in its establishment and preparation phase.
+          Publication services, editorial procedures and submission facilities
+          will be announced after the necessary arrangements are completed.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AIMS AND SCOPE -->
+    <section class="soft" id="aims">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Research Areas</div>
+          <h2 class="section-title">Aims & Scope</h2>
+          <p class="lead">
+            GRETI aims to promote interdisciplinary research and innovation
+            across education and educational technology.
+          </p>
+        </div>
+
+        <div class="grid">
+
+          <div class="card">
+            <div class="card-icon">01</div>
+            <h3>Educational Technology</h3>
+            <p>
+              Digital tools, educational software, learning platforms,
+              technology-enhanced teaching and technology integration.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">02</div>
+            <h3>Digital Learning</h3>
+            <p>
+              Online education, blended learning, distance education,
+              digital classrooms and virtual learning environments.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">03</div>
+            <h3>Artificial Intelligence in Education</h3>
+            <p>
+              Artificial intelligence applications, intelligent tutoring,
+              adaptive learning and responsible use of AI in education.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">04</div>
+            <h3>Teaching & Learning Methods</h3>
+            <p>
+              Innovative teaching strategies, assessment methods,
+              curriculum development and learner-centred education.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">05</div>
+            <h3>Educational Research</h3>
+            <p>
+              Educational measurement, research methodology,
+              learning outcomes and evidence-based educational practice.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">06</div>
+            <h3>Educational Innovation</h3>
+            <p>
+              Educational reform, creative approaches, institutional
+              development and innovation in educational management.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PEER REVIEW -->
+    <section id="peer-review">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Editorial Standards</div>
+          <h2 class="section-title">Peer Review Policy</h2>
+        </div>
+
+        <div class="text-block">
+          <p>
+            GRETI intends to establish a transparent peer review process
+            to support the academic quality, originality and relevance
+            of manuscripts considered for publication.
+          </p>
+
+          <h3>Planned Review Process</h3>
+          <ol>
+            <li>Initial editorial screening for relevance and completeness.</li>
+            <li>Assessment of the manuscript's suitability for the journal's scope.</li>
+            <li>Independent evaluation by qualified reviewers.</li>
+            <li>Editorial consideration of reviewer recommendations.</li>
+            <li>Communication of the editorial decision to the author.</li>
+          </ol>
+
+          <h3>Confidentiality and Independence</h3>
+          <p>
+            Reviewer identities, manuscript content and editorial
+            communications will be handled confidentially in accordance
+            with the journal's final review procedures.
+          </p>
+
+          <h3>Editorial Decisions</h3>
+          <p>
+            Editorial decisions will be based on scholarly quality,
+            originality, relevance, research integrity and the reviewers'
+            assessments. The final review model and detailed procedures
+            will be published before submissions open.
+          </p>
+        </div>
+
+        <div class="notice">
+          This policy describes the planned framework. A functioning
+          peer review process has not yet commenced.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ETHICS -->
+    <section class="soft" id="ethics">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Research Integrity</div>
+          <h2 class="section-title">Publication Ethics</h2>
+        </div>
+
+        <div class="grid two">
+
+          <div class="card">
+            <h3>Responsibilities of Authors</h3>
+            <p>
+              Authors will be expected to submit original work, provide
+              accurate information, acknowledge sources and disclose
+              relevant conflicts of interest.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Responsibilities of Editors</h3>
+            <p>
+              Editors will be expected to make fair and objective decisions,
+              maintain confidentiality and avoid discriminatory treatment.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Responsibilities of Reviewers</h3>
+            <p>
+              Reviewers will be expected to provide objective, constructive
+              and confidential assessments of submitted manuscripts.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Research Integrity</h3>
+            <p>
+              Fabrication, falsification, plagiarism, duplicate publication
+              and other forms of research misconduct will not be accepted.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="notice">
+          GRETI intends to align its publication ethics procedures with
+          recognised principles of responsible scholarly publishing.
+          Final procedures will be approved before publication begins.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PLAGIARISM -->
+    <section id="plagiarism">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Originality Standards</div>
+          <h2 class="section-title">Plagiarism Policy</h2>
+        </div>
+
+        <div class="text-block">
+          <p>
+            GRETI intends to require originality and proper attribution
+            in all manuscripts submitted for consideration.
+          </p>
+
+          <h3>Unacceptable Practices</h3>
+          <ul>
+            <li>Copying text or ideas without appropriate acknowledgement.</li>
+            <li>Submitting another person's work as one's own.</li>
+            <li>Reusing substantial portions of previously published work without disclosure.</li>
+            <li>Fabricating or manipulating research data.</li>
+            <li>Submitting the same manuscript to multiple journals simultaneously.</li>
+          </ul>
+
+          <h3>Similarity Screening</h3>
+          <p>
+            The journal plans to establish procedures for checking
+            manuscript originality. Similarity reports will be interpreted
+            by editors in context; a similarity percentage alone will not
+            determine whether plagiarism has occurred.
+          </p>
+
+          <h3>Possible Actions</h3>
+          <p>
+            Where concerns are identified, the editorial team may request
+            clarification, reject a manuscript or take other appropriate
+            action under the journal's final research integrity procedures.
+          </p>
+        </div>
+
+        <div class="notice">
+          The technical screening system and detailed thresholds have
+          not yet been selected.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COPYRIGHT -->
+    <section class="soft" id="copyright">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Author Rights and Licensing</div>
+          <h2 class="section-title">Copyright & Licensing Policy</h2>
+          <p class="lead">
+            GRETI intends to establish a transparent copyright and
+            licensing framework that protects authors' rights.
+          </p>
+        </div>
+
+        <div class="grid two">
+
+          <div class="card">
+            <h3>Copyright Ownership</h3>
+            <p>
+              Authors' copyright ownership and any rights granted to
+              the journal will be specified in the publication agreement.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Licensing</h3>
+            <p>
+              The journal plans to define an appropriate open access
+              licence before publication begins. The applicable licence
+              will be clearly stated on each published article.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Author Responsibilities</h3>
+            <p>
+              Authors will be responsible for ensuring that submitted
+              materials do not infringe third-party copyright.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Reuse of Published Work</h3>
+            <p>
+              Permitted sharing, distribution and reuse will be governed
+              by the licence displayed with each article.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="notice">
+          This policy is under development. Final copyright agreements
+          and licensing terms will be announced before the first issue
+          is published.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- OPEN ACCESS -->
+    <section id="open-access">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Access to Research</div>
+          <h2 class="section-title">Open Access Policy</h2>
+        </div>
+
+        <div class="text-block">
+          <p>
+            GRETI intends to adopt an open access approach to scholarly
+            communication, supporting the broad dissemination of academic
+            research and educational knowledge.
+          </p>
+
+          <h3>Reader Access</h3>
+          <p>
+            The journal plans to make published articles freely accessible
+            to readers through its website, subject to the final publication
+            and licensing arrangements.
+          </p>
+
+          <h3>Author Rights</h3>
+          <p>
+            Authors' rights to share and reuse their work will be defined
+            in the journal's copyright agreement and the licence assigned
+            to each published article.
+          </p>
+
+          <h3>Accessibility</h3>
+          <p>
+            GRETI aims to make research accessible to educators,
+            researchers, students and other interested readers.
+          </p>
+        </div>
+
+        <div class="notice">
+          The final open access model and licence will be announced
+          before the first issue is published.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FEES -->
+    <section class="soft" id="fees">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Publication Charges</div>
+          <h2 class="section-title">Article Processing Charges</h2>
+        </div>
+
+        <div class="text-block">
+          <p>
+            GRETI has not yet established a final article processing
+            charge (APC) policy.
+          </p>
+
+          <p>
+            Any publication fees, if applicable, will be clearly
+            communicated to authors before manuscript submission.
+            No payment should be made to individuals or unofficial
+            accounts claiming to represent GRETI.
+          </p>
+
+          <p>
+            The journal intends to provide transparent information
+            about all publication-related charges before submissions
+            are opened.
+          </p>
+        </div>
+
+        <div class="notice">
+          <strong>Current status:</strong> No submission or publication
+          fees are currently being collected.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AUTHORS -->
+    <section id="authors">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Publishing with GRETI</div>
+          <h2 class="section-title">Information for Authors</h2>
+          <p class="lead">
+            Guidance for researchers preparing manuscripts for future
+            submission to the journal.
+          </p>
+        </div>
+
+        <div class="grid two">
+
+          <div class="card">
+            <h3>Manuscript Originality</h3>
+            <p>
+              Manuscripts should present original research or scholarly
+              analysis and must not be under consideration by another
+              journal at the same time.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Manuscript Structure</h3>
+            <p>
+              Research articles should normally include a title,
+              abstract, keywords, introduction, methodology, results,
+              discussion, conclusion and references, where appropriate.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>References</h3>
+            <p>
+              All sources should be cited accurately and consistently.
+              The journal's final reference style will be announced
+              before submissions open.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Research Ethics</h3>
+            <p>
+              Authors should provide relevant ethical approval
+              information where research involving human participants
+              or sensitive data requires it.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Figures and Tables</h3>
+            <p>
+              Figures, tables and other visual materials should be
+              clearly labelled, appropriately referenced and of
+              sufficient quality for publication.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Author Contributions</h3>
+            <p>
+              All listed authors should have made meaningful scholarly
+              contributions and should approve the final manuscript.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="notice">
+          Detailed formatting instructions, manuscript templates and
+          the final submission checklist will be published when the
+          journal begins accepting manuscripts.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AI POLICY -->
+    <section class="soft" id="ai-policy">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Responsible Use of Technology</div>
+          <h2 class="section-title">Artificial Intelligence Policy</h2>
+        </div>
+
+        <div class="text-block">
+          <p>
+            GRETI recognises the growing use of artificial intelligence
+            tools in research, writing and educational practice.
+            The journal intends to establish clear rules for responsible
+            and transparent use of such tools.
+          </p>
+
+          <h3>Author Accountability</h3>
+          <p>
+            Authors will remain fully responsible for the accuracy,
+            originality, integrity and references of their manuscripts,
+            regardless of whether AI tools have been used.
+          </p>
+
+          <h3>Disclosure</h3>
+          <p>
+            Authors may be required to disclose substantial use of
+            generative AI tools in preparing manuscripts, according
+            to the journal's final instructions.
+          </p>
+
+          <h3>AI and Authorship</h3>
+          <p>
+            AI tools cannot be listed as authors. Human authors must
+            take responsibility for all submitted content.
+          </p>
+
+          <h3>Editorial Use</h3>
+          <p>
+            Any use of AI-assisted tools in editorial or review
+            activities will be subject to confidentiality and
+            research integrity requirements.
+          </p>
+        </div>
+
+        <div class="notice">
+          The final AI policy will be approved and published before
+          manuscript submissions begin.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONFLICT OF INTEREST -->
+    <section id="conflicts">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Transparency</div>
+          <h2 class="section-title">Conflict of Interest Policy</h2>
+        </div>
+
+        <div class="text-block">
+          <p>
+            GRETI intends to require authors, reviewers and editors
+            to disclose relationships or interests that could
+            reasonably influence their work or decisions.
+          </p>
+
+          <h3>Disclosure</h3>
+          <p>
+            Relevant financial, professional, personal or institutional
+            interests should be disclosed during the editorial process.
+          </p>
+
+          <h3>Editorial Independence</h3>
+          <p>
+            Editorial decisions should be based on scholarly merit
+            and the journal's established criteria, not on commercial,
+            personal or institutional influence.
+          </p>
+
+          <h3>Management of Conflicts</h3>
+          <p>
+            Appropriate steps may include disclosure, reassignment
+            of editorial responsibilities or independent review.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CORRECTIONS AND RETRACTIONS -->
+    <section class="soft" id="corrections">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Post-Publication Integrity</div>
+          <h2 class="section-title">Corrections & Retractions Policy</h2>
+        </div>
+
+        <div class="text-block">
+          <p>
+            GRETI intends to maintain the reliability of the scholarly
+            record by establishing procedures for correcting or
+            retracting published material when necessary.
+          </p>
+
+          <h3>Corrections</h3>
+          <p>
+            Minor or significant errors may be addressed through
+            an appropriate correction notice, depending on their
+            nature and effect on the published work.
+          </p>
+
+          <h3>Retractions</h3>
+          <p>
+            Retraction may be considered where serious concerns
+            affect the reliability or integrity of a published article.
+          </p>
+
+          <h3>Expressions of Concern</h3>
+          <p>
+            Where an investigation is ongoing and serious concerns
+            exist, the journal may consider an appropriate notice
+            to readers under its final procedures.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COMPLAINTS -->
+    <section id="complaints">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Editorial Accountability</div>
+          <h2 class="section-title">Complaints & Appeals Policy</h2>
+        </div>
+
+        <div class="text-block">
+          <p>
+            GRETI intends to establish a fair process for considering
+            complaints and appeals relating to editorial decisions,
+            publication ethics and journal procedures.
+          </p>
+
+          <h3>Appeals</h3>
+          <p>
+            Authors may be given an opportunity to request reconsideration
+            of an editorial decision by providing clear academic reasons
+            and relevant supporting information.
+          </p>
+
+          <h3>Complaints</h3>
+          <p>
+            Complaints will be considered impartially and handled
+            confidentially where appropriate.
+          </p>
+
+          <h3>Review</h3>
+          <p>
+            Complaints involving editorial conduct or research integrity
+            may be considered through an independent process where
+            appropriate.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRIVACY -->
+    <section class="soft" id="privacy">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Data Protection</div>
+          <h2 class="section-title">Privacy Policy</h2>
+        </div>
+
+        <div class="text-block">
+          <p>
+            GRETI intends to handle personal information responsibly
+            and only for legitimate journal-related purposes.
+          </p>
+
+          <h3>Information Collected</h3>
+          <p>
+            When the journal's submission and editorial systems become
+            operational, information may include authors' names,
+            institutional affiliations, email addresses and manuscript
+            details.
+          </p>
+
+          <h3>Use of Information</h3>
+          <p>
+            Personal information will be used for editorial communication,
+            manuscript processing and other clearly stated journal
+            activities.
+          </p>
+
+          <h3>Confidentiality</h3>
+          <p>
+            Non-public manuscript information and editorial
+            communications will be handled confidentially.
+          </p>
+
+          <h3>Data Security</h3>
+          <p>
+            Appropriate technical and organisational measures will
+            be considered to protect information against unauthorised
+            access, loss or misuse.
+          </p>
+        </div>
+
+        <div class="notice">
+          This policy will be updated when the journal's submission
+          platform and data handling procedures are established.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ARCHIVING -->
+    <section id="archiving">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Digital Preservation</div>
+          <h2 class="section-title">Archiving & Preservation Policy</h2>
+        </div>
+
+        <div class="text-block">
+          <p>
+            GRETI recognises the importance of long-term access to
+            scholarly publications and intends to establish a digital
+            preservation approach before publication begins.
+          </p>
+
+          <p>
+            The journal will evaluate suitable archiving and
+            preservation solutions. Any preservation services or
+            arrangements will be identified transparently once
+            they have been formally established.
+          </p>
+        </div>
+
+        <div class="notice">
+          No external digital preservation service is currently
+          being claimed as active.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDITORIAL TEAM -->
+    <section class="soft" id="editorial">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">People Behind the Journal</div>
+          <h2 class="section-title">Editorial Team</h2>
+          <p class="lead">
+            The editorial structure is being developed. Additional
+            qualified editorial members will be announced after
+            their appointments are confirmed.
+          </p>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-placeholder">GA</div>
+
+          <div>
+            <span class="tag">Founder & Publisher</span>
+            <h3>Goyibnazar Abdurashidov</h3>
+            <div class="profile-role">
+              Founder & Publisher · Managing Editor
+            </div>
+            <p>
+              Informatics Teacher, Erkin Vohidov Creative School, Uzbekistan.
+              Responsible for the establishment and initial development
+              of the GRETI journal initiative.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid two" style="margin-top:22px;">
+
+          <div class="card">
+            <span class="tag">Position to be appointed</span>
+            <h3>Editor-in-Chief</h3>
+            <p>
+              The Editor-in-Chief will be announced after a qualified
+              candidate has formally accepted the appointment.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag">Formation in progress</span>
+            <h3>Editorial Board</h3>
+            <p>
+              The Editorial Board is being formed. Members will be
+              listed only after their participation and credentials
+              have been confirmed.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PUBLICATION FREQUENCY -->
+    <section id="frequency">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Publication Schedule</div>
+          <h2 class="section-title">Publication Frequency</h2>
+        </div>
+
+        <div class="frequency-box">
+          <div>
+            <h3>Planned Monthly Publication</h3>
+            <p>
+              GRETI plans to publish 12 issues per year,
+              subject to the completion of its editorial
+              and publishing arrangements.
+            </p>
+          </div>
+
+          <div class="frequency-number">
+            12
+            <div style="font-size:13px;color:#dce6f1;font-weight:600;text-align:center;">
+              ISSUES / YEAR
+            </div>
+          </div>
+        </div>
+
+        <div class="notice">
+          Monthly publication is a planned schedule, not a record
+          of issues already published. The publication schedule
+          will become operational after the journal launch.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ISSUES -->
+    <section class="soft" id="issues">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Journal Archive</div>
+          <h2 class="section-title">Current & Previous Issues</h2>
+          <p class="lead">
+            Published issues and article records will appear in this
+            section after the journal begins publication.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="tag">First issue: forthcoming</span>
+          <h3>No issues have been published yet</h3>
+          <p>
+            GRETI is currently preparing its editorial structure,
+            publication policies and journal infrastructure.
+            The first issue will be announced when it is ready.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SUBMISSION -->
+    <section id="submission">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Submit Your Research</div>
+          <h2 class="section-title">Submit Your Manuscript</h2>
+        </div>
+
+        <div class="card">
+          <span class="tag">Submissions not yet open</span>
+          <h3>Manuscript submission is currently unavailable</h3>
+          <p>
+            GRETI is completing its initial establishment and editorial
+            arrangements. The manuscript submission system and detailed
+            author instructions will be published after the journal
+            is ready to receive submissions.
+          </p>
+
+          <p style="margin-top:14px;">
+            Please check this website for official announcements.
+            Do not send manuscripts or payments to unofficial
+            representatives.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="soft" id="contact">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Get in Touch</div>
+          <h2 class="section-title">Contact GRETI</h2>
+          <p class="lead">
+            Official contact information will be published
+            when the journal's communication channels are established.
+          </p>
+        </div>
+
+        <div class="grid two">
+
+          <div class="card">
+            <div class="card-icon">✉</div>
+            <h3>Editorial Correspondence</h3>
+            <p>
+              Official editorial email details will be announced
+              on this page.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">⌖</div>
+            <h3>Institutional Location</h3>
+            <p>
+              Uzbekistan
+            </p>
+          </div>
+
+        </div>
+
+        <div class="notice">
+          Please use only contact details published on this official
+          website for future journal-related correspondence.
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+          <h3>GRETI</h3>
+          <p>
+            Global Review of Educational Technology and Innovation.
+            An emerging academic journal initiative focused on
+            education, technology and innovation.
+          </p>
+        </div>
+
+        <div>
+          <h3>Journal</h3>
+          <div class="footer-links">
+            <a href="#about">About the Journal</a>
+            <a href="#aims">Aims & Scope</a>
+            <a href="#editorial">Editorial Team</a>
+            <a href="#frequency">Publication Frequency</a>
+            <a href="#issues">Journal Issues</a>
+          </div>
+        </div>
+
+        <div>
+          <h3>Policies & Authors</h3>
+          <div class="footer-links">
+            <a href="#authors">Information for Authors</a>
+            <a href="#peer-review">Peer Review Policy</a>
+            <a href="#ethics">Publication Ethics</a>
+            <a href="#open-access">Open Access Policy</a>
+            <a href="#copyright">Copyright & Licensing</a>
+            <a href="#privacy">Privacy Policy</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>
+          © <span id="currentYear"></span> GRETI. All rights reserved.
+        </span>
+
+        <span>
+          Global Review of Educational Technology and Innovation
+        </span>
+      </div>
+
+    </div>
+  </footer>
+
+  <a class="back-top" href="#home" aria-label="Back to top">↑</a>
+
+  <script>
+    // Mobile navigation menu
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    menuToggle.addEventListener("click", function () {
+      mainNav.classList.toggle("open");
+
+      menuToggle.textContent =
+        mainNav.classList.contains("open") ? "×" : "☰";
+    });
+
+    // Close mobile menu after selecting a link
+    document.querySelectorAll("#mainNav a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        mainNav.classList.remove("open");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Automatically update the copyright year
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+  </script>
 
 </body>
 </html>
