@@ -219,15 +219,87 @@ footer p{font-size:13px;margin:7px}
  </div>
 </section>
 
+
 <section id="submit">
  <div class="container">
   <div class="eyebrow">MANUSCRIPT SUBMISSION</div>
   <h2 class="section-title" data-i="submitTitle">Submit Your Manuscript</h2>
-  <p class="lead" data-i="submitLead">The online submission system is currently being prepared.</p>
+  <p class="lead" data-i="submitLead">
+   Submit your original research manuscript to GRETI.
+  </p>
+
   <div class="contact-box">
    <div class="card">
-    <h3 data-i="notOpen">Submissions Not Yet Open</h3>
-    <p data-i="notOpenText">Please check this website for future announcements about submission procedures and the journal launch.</p>
+    <h3>Author Information</h3>
+
+    <form id="gretiSubmissionForm">
+     <div class="grid">
+      <div>
+       <label>First Name *</label>
+       <input name="firstName" type="text" required>
+      </div>
+      <div>
+       <label>Last Name *</label>
+       <input name="lastName" type="text" required>
+      </div>
+      <div>
+       <label>Email Address *</label>
+       <input name="email" type="email" required>
+      </div>
+      <div>
+       <label>Institution *</label>
+       <input name="institution" type="text" required>
+      </div>
+      <div>
+       <label>Position *</label>
+       <input name="position" type="text" required>
+      </div>
+      <div>
+       <label>Country *</label>
+       <input name="country" type="text" required>
+      </div>
+      <div>
+       <label>City *</label>
+       <input name="city" type="text" required>
+      </div>
+      <div>
+       <label>Article Language *</label>
+       <select name="language" required>
+        <option value="">Select language</option>
+        <option value="English">English</option>
+        <option value="Russian">Russian</option>
+        <option value="Uzbek">Uzbek</option>
+       </select>
+      </div>
+     </div>
+
+     <p>
+      <label>Article Title *</label>
+      <input name="title" type="text" required>
+     </p>
+
+     <p>
+      <label>Co-Authors</label>
+      <textarea name="coauthors" rows="3"></textarea>
+     </p>
+
+     <p>
+      <label>Upload Manuscript (DOC or DOCX) *</label>
+      <input name="manuscript" type="file"
+       accept=".doc,.docx" required>
+     </p>
+
+     <p style="font-size:13px;color:var(--muted)">
+      Submission does not guarantee acceptance or publication.
+      All manuscripts are subject to editorial assessment.
+     </p>
+
+     <button type="submit" id="gretiSubmitButton">
+      Submit Manuscript
+     </button>
+
+     <p id="gretiFormMessage" role="status"></p>
+    </form>
    </div>
   </div>
  </div>
@@ -322,6 +394,68 @@ function setLanguage(lang,button){
  document.querySelectorAll(".languages button").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");
 }
+</script>
+</body>
+</html>
+
+<script>
+const GRETI_WEB_APP_URL =
+"https://script.google.com/macros/s/AKfycbzZ29sHhvZ_s8bHsHQpCd29iox8vNeaXc9L72M4hKBW0MUDpQ-JcOoCShNsMmU4dE9b/exec";
+
+document.getElementById("gretiSubmissionForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const button = document.getElementById("gretiSubmitButton");
+  const message = document.getElementById("gretiFormMessage");
+  const file = form.elements.manuscript.files[0];
+
+  if (!file || !/\.(doc|docx)$/i.test(file.name)) {
+    message.textContent = "Please select a DOC or DOCX file.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+  message.textContent = "Please wait...";
+
+  try {
+    const fileData = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    delete data.manuscript;
+
+    data.fileName = file.name;
+    data.fileData = fileData;
+    data.mimeType = file.type;
+
+    await fetch(GRETI_WEB_APP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(data)
+    });
+
+    message.textContent =
+      "Your submission request was sent. Please check your email for confirmation.";
+    form.reset();
+
+  } catch (error) {
+    message.textContent =
+      "Sending failed. Please try again or contact the journal.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Manuscript";
+  }
+});
 </script>
 </body>
 </html>
