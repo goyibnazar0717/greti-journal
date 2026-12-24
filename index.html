@@ -341,121 +341,83 @@ footer p{font-size:13px;margin:7px}
  <p>© <span id="year"></span> GRETI. <span data-i="rights">All rights reserved.</span></p>
 </footer>
 
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
-
-function toggleMenu(){
- document.getElementById("mainNav").classList.toggle("open");
-}
-document.querySelectorAll("#mainNav a").forEach(a=>{
- a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open"));
-});
-
-const translations={
-ru:{
-home:"Главная",about:"О журнале",aims:"Цели и тематика",editorial:"Редакция",policies:"Политика",authors:"Авторам",founder:"Основатель",contact:"Контакты",
-heroEyebrow:"МЕЖДУНАРОДНЫЙ НАУЧНЫЙ ЖУРНАЛ",heroText:"Научная платформа, посвящённая исследованиям в области образования, цифровой трансформации, инновационных методов преподавания и будущего обучения.",explore:"О журнале",authorInfo:"Информация для авторов",
-aboutEyebrow:"О GRETI",aboutTitle:"О журнале",aboutLead:"GRETI создаётся как международный научный журнал, посвящённый образовательным технологиям и инновациям.",aboutCard1:"Название журнала",aboutCard2:"Научная специализация",aboutCard2Text:"Образование, цифровое обучение, технологии преподавания и образовательные инновации.",aboutCard3:"Модель публикации",aboutCard3Text:"Журнал находится на этапе создания и разработки редакционной политики.",statusNotice:"GRETI находится в стадии разработки. Информация о приёме и публикации статей будет объявлена после официального запуска журнала.",
-aimsEyebrow:"НАУЧНЫЕ НАПРАВЛЕНИЯ",aimsTitle:"Цели и тематика",aimsLead:"Журнал стремится создать платформу для исследований и обсуждения меняющегося образовательного пространства.",
-editorialTitle:"Редакционная коллегия",editorialLead:"Редакционная структура журнала формируется. Назначения будут опубликованы после подтверждения и согласия.",founderRole:"Основатель и издатель",managingRole:"Ответственный редактор",chiefRole:"Главный редактор",toAppoint:"Будет назначен",boardRole:"Редакционный совет",forming:"Формируется",editorialNotice:"Данные о редакторах и их научных квалификациях будут опубликованы только после проверки и получения согласия.",
-policiesTitle:"Редакционная политика",policiesLead:"Следующая система редакционных политик разрабатывается к официальному запуску журнала.",policyNotice:"Эти политики являются проектами и пока не означают действующую систему рецензирования или публикации.",
-frequencyTitle:"Периодичность публикации",frequencyLead:"После официального запуска GRETI планирует выпускать один номер ежемесячно.",monthly:"Ежемесячная публикация",monthlyText:"Планируемая периодичность: 12 выпусков в год, с января по декабрь.",schedule:"График публикаций",scheduleText:"Дата первого выпуска будет объявлена после подготовки редакционных и технических систем.",
-authorsTitle:"Информация для авторов",authorsLead:"Рекомендации для потенциальных авторов находятся в разработке.",beforeSubmit:"Перед подачей",manuscriptPrep:"Подготовка рукописи",authorPoint1:"Рукописи должны содержать оригинальные научные исследования.",authorPoint2:"Работа должна соответствовать целям и тематике журнала.",authorPoint3:"Все авторы должны одобрить представленную рукопись.",authorPoint4:"Источники и литература должны быть корректно оформлены.",authorPoint5:"Используйте ясный академический язык и логичную структуру.",authorPoint6:"Добавьте информативное название и аннотацию.",authorPoint7:"Укажите ключевые слова, соответствующие исследованию.",authorPoint8:"Соблюдайте применимые требования исследовательской этики.",submissionNotice:"Приём рукописей пока не открыт. Подробные инструкции и шаблоны будут опубликованы до начала приёма.",
-submitTitle:"Отправить рукопись",submitLead:"Онлайн-система подачи статей находится в разработке.",notOpen:"Приём статей пока не открыт",notOpenText:"Следите за объявлениями на этом сайте относительно процедуры подачи статей и запуска журнала.",
-founderTitle:"Об основателе",founderPosition:"Основатель и издатель | Ответственный редактор",founderBio:"Преподаватель информатики в творческой школе имени Эркина Вахидова, Узбекистан. Основатель Global Review of Educational Technology and Innovation (GRETI).",
-contactTitle:"Контакты",contactLead:"По общим вопросам о GRETI и его развитии используйте контактную информацию ниже.",contactStatus:"Официальный адрес редакционной электронной почты будет объявлен.",footerText:"Научный журнал находится в стадии разработки.",rights:"Все права защищены."
-},
-uz:{
-home:"Bosh sahifa",about:"Jurnal haqida",aims:"Maqsad va yo‘nalishlar",editorial:"Tahrir hay’ati",policies:"Siyosatlar",authors:"Mualliflar uchun",founder:"Ta’sischi",contact:"Aloqa",
-heroEyebrow:"XALQARO ILMIY JURNAL",heroText:"Ta’lim tadqiqotlari, raqamli transformatsiya, innovatsion o‘qitish amaliyotlari va kelajak ta’limiga bag‘ishlangan ilmiy platforma.",explore:"Jurnal bilan tanishish",authorInfo:"Mualliflar uchun ma’lumot",
-aboutEyebrow:"GRETI HAQIDA",aboutTitle:"Jurnal haqida",aboutLead:"GRETI ta’lim texnologiyalari va innovatsiyalariga bag‘ishlangan xalqaro ilmiy jurnal sifatida tashkil etilmoqda.",aboutCard1:"Jurnal nomi",aboutCard2:"Ilmiy yo‘nalish",aboutCard2Text:"Ta’lim, raqamli o‘qitish, texnologiyalar va ta’lim innovatsiyalari.",aboutCard3:"Nashr modeli",aboutCard3Text:"Jurnal hozirda tashkil etish va tahririy siyosatlarni ishlab chiqish bosqichida.",statusNotice:"GRETI ishlab chiqish bosqichida. Maqolalarni qabul qilish va nashr xizmatlari jurnal rasmiy ishga tushirilganidan keyin e’lon qilinadi.",
-aimsEyebrow:"ILMIY YO‘NALISHLAR",aimsTitle:"Maqsad va yo‘nalishlar",aimsLead:"Jurnal ta’lim sohasidagi o‘zgarishlar bo‘yicha ilmiy tadqiqotlar va muhokamalar uchun platforma yaratishni maqsad qiladi.",
-editorialTitle:"Tahrir hay’ati",editorialLead:"Jurnalning tahririy tarkibi shakllantirilmoqda. Tayinlovlar tasdiq va rozilik olinganidan keyin e’lon qilinadi.",founderRole:"Ta’sischi va nashriyotchi",managingRole:"Boshqaruvchi muharrir",chiefRole:"Bosh muharrir",toAppoint:"Tayinlanadi",boardRole:"Tahrir hay’ati a’zolari",forming:"Shakllantirilmoqda",editorialNotice:"Muharrirlar va ularning ilmiy malakasi haqidagi ma’lumotlar faqat tekshiruv va rozilikdan so‘ng e’lon qilinadi.",
-policiesTitle:"Tahririy siyosatlar",policiesLead:"Quyidagi tahririy siyosatlar jurnalni rasmiy ishga tushirish uchun ishlab chiqilmoqda.",policyNotice:"Ushbu siyosatlar loyiha holatida. Hozircha faol taqriz yoki maqola nashr qilish xizmati mavjudligini anglatmaydi.",
-frequencyTitle:"Nashr davriyligi",frequencyLead:"GRETI rasmiy ishga tushirilganidan keyin har oyda bitta son chiqarishni rejalashtirmoqda.",monthly:"Oylik nashr",monthlyText:"Rejalashtirilgan davriylik: yiliga 12 ta son, yanvardan dekabrgacha.",schedule:"Nashr jadvali",scheduleText:"Birinchi sonning sanasi tahririy va texnik tizimlar tayyor bo‘lgach e’lon qilinadi.",
-authorsTitle:"Mualliflar uchun ma’lumot",authorsLead:"Bo‘lajak mualliflar uchun yo‘riqnomalar ishlab chiqilmoqda.",beforeSubmit:"Maqola yuborishdan oldin",manuscriptPrep:"Maqolani tayyorlash",authorPoint1:"Maqola original ilmiy tadqiqotni o‘z ichiga olishi kerak.",authorPoint2:"Tadqiqot jurnalning maqsad va yo‘nalishlariga mos bo‘lishi kerak.",authorPoint3:"Barcha mualliflar maqolani yuborishga rozilik bildirishi kerak.",authorPoint4:"Manbalar va adabiyotlar to‘g‘ri rasmiylashtirilishi kerak.",authorPoint5:"Aniq ilmiy til va mantiqiy tuzilishdan foydalaning.",authorPoint6:"Mazmunli sarlavha va annotatsiya kiriting.",authorPoint7:"Tadqiqotga mos kalit so‘zlarni ko‘rsating.",authorPoint8:"Ilmiy tadqiqot etikasi talablariga rioya qiling.",submissionNotice:"Hozircha maqolalar qabuli ochilmagan. Batafsil yo‘riqnoma va shablonlar qabul boshlanishidan oldin e’lon qilinadi.",
-submitTitle:"Maqola yuborish",submitLead:"Maqola yuborishning onlayn tizimi ishlab chiqilmoqda.",notOpen:"Maqolalar qabuli hali ochilmagan",notOpenText:"Maqola yuborish tartibi va jurnalning ishga tushirilishi haqidagi e’lonlarni ushbu saytdan kuzatib boring.",
-founderTitle:"Ta’sischi haqida",founderPosition:"Ta’sischi va nashriyotchi | Boshqaruvchi muharrir",founderBio:"O‘zbekiston, Erkin Vohidov nomidagi ijod maktabi informatika o‘qituvchisi. Global Review of Educational Technology and Innovation (GRETI) jurnali ta’sischisi.",
-contactTitle:"Aloqa",contactLead:"GRETI va uning faoliyatini tashkil etish bo‘yicha umumiy savollar uchun quyidagi ma’lumotlardan foydalaning.",contactStatus:"Rasmiy tahririyat elektron pochta manzili keyinroq e’lon qilinadi.",footerText:"Tashkil etilish jarayonidagi ilmiy jurnal.",rights:"Barcha huquqlar himoyalangan."
-}
-};
-
-function setLanguage(lang,button){
- const data=translations[lang]||{};
- document.documentElement.lang=lang;
- document.querySelectorAll("[data-i]").forEach(el=>{
-  const key=el.getAttribute("data-i");
-  if(data[key])el.textContent=data[key];
- });
- document.querySelectorAll("[data-i]").forEach(el=>{
-  const key=el.getAttribute("data-i");
-  if(data[key])el.textContent=data[key];
- });
- document.querySelectorAll(".languages button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
-}
-</script>
-</body>
-</html>
 
 <script>
 const GRETI_WEB_APP_URL =
 "https://script.google.com/macros/s/AKfycbzZ29sHhvZ_s8bHsHQpCd29iox8vNeaXc9L72M4hKBW0MUDpQ-JcOoCShNsMmU4dE9b/exec";
 
-document.getElementById("gretiSubmissionForm")
-.addEventListener("submit", async function(event) {
-  event.preventDefault();
+const gretiForm = document.getElementById("gretiSubmissionForm");
 
-  const form = event.currentTarget;
-  const button = document.getElementById("gretiSubmitButton");
-  const message = document.getElementById("gretiFormMessage");
-  const file = form.elements.manuscript.files[0];
+if (gretiForm) {
+  gretiForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-  if (!file || !/\.(doc|docx)$/i.test(file.name)) {
-    message.textContent = "Please select a DOC or DOCX file.";
-    return;
-  }
+    const form = event.currentTarget;
+    const button = document.getElementById("gretiSubmitButton");
+    const message = document.getElementById("gretiFormMessage");
+    const file = form.elements.manuscript.files[0];
 
-  button.disabled = true;
-  button.textContent = "Submitting...";
-  message.textContent = "Please wait...";
+    if (!file || !/\.(doc|docx)$/i.test(file.name)) {
+      message.textContent = "Please select a DOC or DOCX file.";
+      return;
+    }
 
-  try {
-    const fileData = await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result.split(",")[1]);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
+    if (file.size > 8 * 1024 * 1024) {
+      message.textContent = "Maximum file size is 8 MB.";
+      return;
+    }
 
-    const data = Object.fromEntries(new FormData(form).entries());
-    delete data.manuscript;
+    button.disabled = true;
+    button.textContent = "Submitting...";
+    message.textContent = "Please wait...";
 
-    data.fileName = file.name;
-    data.fileData = fileData;
-    data.mimeType = file.type;
+    try {
+      const fileData = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
 
-    await fetch(GRETI_WEB_APP_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify(data)
-    });
+        reader.onload = function() {
+          resolve(reader.result.split(",")[1]);
+        };
 
-    message.textContent =
-      "Your submission request was sent. Please check your email for confirmation.";
-    form.reset();
+        reader.onerror = function() {
+          reject(new Error("File could not be read."));
+        };
 
-  } catch (error) {
-    message.textContent =
-      "Sending failed. Please try again or contact the journal.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "Submit Manuscript";
-  }
-});
+        reader.readAsDataURL(file);
+      });
+
+      const data = Object.fromEntries(
+        new FormData(form).entries()
+      );
+
+      delete data.manuscript;
+
+      data.fileName = file.name;
+      data.fileData = fileData;
+      data.mimeType = file.type;
+
+      const payload = new URLSearchParams();
+      payload.append("payload", JSON.stringify(data));
+
+      await fetch(GRETI_WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: payload
+      });
+
+      message.textContent =
+        "Request sent. Please wait for the GRETI confirmation email. " +
+        "If no email arrives, contact the editorial office.";
+
+    } catch (error) {
+      message.textContent =
+        "Error: " + error.message;
+    } finally {
+      button.disabled = false;
+      button.textContent = "Submit Manuscript";
+    }
+  });
+}
 </script>
 </body>
 </html>
