@@ -63,6 +63,12 @@ nav a:hover{color:var(--gold)}
 footer{background:var(--navy);color:#dce5ef;text-align:center;padding:35px 20px}
 footer strong{color:var(--gold)}
 footer p{font-size:13px;margin:7px}
+input,select,textarea{width:100%;padding:12px 13px;margin:6px 0 14px;border:1px solid var(--border);border-radius:5px;font:inherit;color:var(--text);background:#fff}
+label{display:block;text-align:left;font-size:14px;font-weight:bold;color:var(--blue)}
+textarea{resize:vertical}
+#gretiSubmitButton{background:var(--navy);color:white;border:0;border-radius:5px;padding:13px 22px;font-weight:bold;cursor:pointer}
+#gretiSubmitButton:disabled{opacity:.6;cursor:wait}
+#gretiFormMessage{margin-top:14px;font-size:14px;color:var(--blue)}
 @media(max-width:900px){
  .topbar{flex-wrap:wrap}
  .menu-toggle{display:block}
@@ -117,15 +123,6 @@ footer p{font-size:13px;margin:7px}
 <section id="about">
  <div class="container">
    
-<div style="text-align:center; margin:25px auto;">
-  <img
-    src="greti-cover-2026.png"
-    alt="GRETI Journal Volume 1 Issue 1 Cover"
-    style="width:100%; max-width:520px; height:auto;
-    border-radius:12px; box-shadow:0 8px 25px #0002;"
-  >
-</div>
-
   <div class="eyebrow" data-i="aboutEyebrow">ABOUT GRETI</div>
   <h2 class="section-title" data-i="aboutTitle">About the Journal</h2>
   <p class="lead" data-i="aboutLead">GRETI is being developed as an international academic journal focused on educational technology and innovation.</p>
@@ -200,7 +197,7 @@ footer p{font-size:13px;margin:7px}
  </div>
 </section>
 
-<section id="">
+<section id="current-issue" class="soft">
   <div class="container">
     <div class="eyebrow">LATEST PUBLICATION</div>
 
@@ -239,61 +236,56 @@ footer p{font-size:13px;margin:7px}
 </div>
 
 <script>
-const GRETI_TOC_URL =
-"https://script.google.com/macros/s/AKfycbzZ29sHhvZ_s8bHsHQpCd29iox8vNeaXc9L72M4hKBW0MUDpQ-JcOoCShNsMmU4dE9b/exec";
-
-window.gretiTOC = function(articles) {
-  const container = document.getElementById(
-    "gretiTableOfContents"
-  );
-
+/* GRETI automatic Table of Contents */
+(function () {
+  const container = document.getElementById("gretiTableOfContents");
   if (!container) return;
 
-  container.innerHTML = "";
+  const endpoint =
+    "https://script.google.com/macros/s/AKfycbzZ29sHhvZ_s8bHsHQpCd29iox8vNeaXc9L72M4hKBW0MUDpQ-JcOoCShNsMmU4dE9b/exec";
 
-  if (!articles || articles.length === 0) {
-    const p = document.createElement("p");
-    p.textContent =
-      "The table of contents will be updated after articles are accepted and assigned to an issue.";
-    container.appendChild(p);
-    return;
-  }
+  // The Apps Script endpoint returns JSONP and calls this function.
+  window.gretiTOC = function (articles) {
+    container.innerHTML = "";
 
-  articles.forEach(function(article) {
-    const item = document.createElement("div");
-    item.className = "card";
-    item.style.marginBottom = "15px";
+    if (!Array.isArray(articles) || articles.length === 0) {
+      const empty = document.createElement("p");
+      empty.textContent =
+        "The table of contents will be updated after articles are accepted and assigned to an issue.";
+      container.appendChild(empty);
+      return;
+    }
 
-    const heading = document.createElement("h3");
-    heading.textContent =
-      article.articleNumber + ". " + article.title;
+    articles.forEach(function (article) {
+      const item = document.createElement("article");
+      item.className = "card";
+      item.style.marginBottom = "15px";
 
-    const author = document.createElement("p");
-    author.textContent = "Author: " + article.author;
+      const heading = document.createElement("h3");
+      heading.textContent =
+        (article.articleNumber ? article.articleNumber + ". " : "") +
+        (article.title || "Untitled article");
 
-    const issue = document.createElement("p");
-    issue.textContent = "Issue: " + article.issueId;
+      const author = document.createElement("p");
+      author.textContent = "Author: " + (article.author || "Not specified");
 
-    item.appendChild(heading);
-    item.appendChild(author);
-    item.appendChild(issue);
+      const issue = document.createElement("p");
+      issue.textContent = "Issue: " + (article.issueId || "Not assigned");
 
-    container.appendChild(item);
-  });
-};
+      item.appendChild(heading);
+      item.appendChild(author);
+      item.appendChild(issue);
+      container.appendChild(item);
+    });
+  };
 
-(function() {
   const script = document.createElement("script");
+  script.src =
+    endpoint + "?action=toc&callback=gretiTOC&_=" + Date.now();
 
-  script.src = GRETI_TOC_URL +
-    "?action=toc&callback=gretiTOC&_=" +
-    Date.now();
-
-  script.onerror = function() {
-    document.getElementById(
-      "gretiTableOfContents"
-    ).textContent =
-      "Unable to load the table of contents.";
+  script.onerror = function () {
+    container.textContent =
+      "The table of contents could not be loaded. Please try again later.";
   };
 
   document.body.appendChild(script);
@@ -472,15 +464,41 @@ window.gretiTOC = function(articles) {
  <p>© <span id="year"></span> GRETI. <span data-i="rights">All rights reserved.</span></p>
 </footer>
 
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 <script>
+/* GRETI navigation and language selector */
+function toggleMenu() {
+  const nav = document.getElementById("mainNav");
+  if (nav) nav.classList.toggle("open");
+}
+
+function setLanguage(language, button) {
+  document.documentElement.lang = language;
+
+  document.querySelectorAll(".languages button").forEach(function (item) {
+    item.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+
+  // The website's current editorial content is maintained in English.
+  // Language selector records the selected language without altering
+  // approved journal titles, names, metadata, or submission field values.
+}
+</script>
+
+<script>
+/* GRETI manuscript submission */
 const GRETI_WEB_APP_URL =
-"https://script.google.com/macros/s/AKfycbzZ29sHhvZ_s8bHsHQpCd29iox8vNeaXc9L72M4hKBW0MUDpQ-JcOoCShNsMmU4dE9b/exec";
+  "https://script.google.com/macros/s/AKfycbzZ29sHhvZ_s8bHsHQpCd29iox8vNeaXc9L72M4hKBW0MUDpQ-JcOoCShNsMmU4dE9b/exec";
 
 const gretiForm = document.getElementById("gretiSubmissionForm");
 
 if (gretiForm) {
-  gretiForm.addEventListener("submit", async function(event) {
+  gretiForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const form = event.currentTarget;
@@ -488,7 +506,7 @@ if (gretiForm) {
     const message = document.getElementById("gretiFormMessage");
     const file = form.elements.manuscript.files[0];
 
-    if (!file || !/\.(doc|docx)$/i.test(file.name)) {
+    if (!file || !/\\.(doc|docx)$/i.test(file.name)) {
       message.textContent = "Please select a DOC or DOCX file.";
       return;
     }
@@ -500,50 +518,50 @@ if (gretiForm) {
 
     button.disabled = true;
     button.textContent = "Submitting...";
-    message.textContent = "Please wait...";
+    message.textContent = "Reading manuscript file...";
 
     try {
-      message.textContent = "1. Reading manuscript file...";
-      const fileData = await new Promise((resolve, reject) => {
+      const fileData = await new Promise(function (resolve, reject) {
         const reader = new FileReader();
 
-        reader.onload = function() {
-          resolve(reader.result.split(",")[1]);
+        reader.onload = function () {
+          resolve(String(reader.result).split(",")[1]);
         };
 
-        reader.onerror = function() {
+        reader.onerror = function () {
           reject(new Error("File could not be read."));
         };
 
         reader.readAsDataURL(file);
       });
 
-      const data = Object.fromEntries(
-        new FormData(form).entries()
-      );
-
+      const data = Object.fromEntries(new FormData(form).entries());
       delete data.manuscript;
 
       data.fileName = file.name;
       data.fileData = fileData;
-      data.mimeType = file.type;
-message.textContent = "2. Preparing submission...";
+      data.mimeType = file.type || "application/octet-stream";
+
       const payload = new URLSearchParams();
       payload.append("payload", JSON.stringify(data));
-message.textContent = "3. Sending manuscript to GRETI...";
+
+      message.textContent = "Sending manuscript to GRETI...";
+
+      // no-cors prevents reading the server response in the browser.
+      // The official confirmation is the email sent by the GRETI system.
       await fetch(GRETI_WEB_APP_URL, {
         method: "POST",
         mode: "no-cors",
         body: payload
       });
-message.textContent = "4. Server response received.";
+
       message.textContent =
         "Request sent. Please wait for the GRETI confirmation email. " +
         "If no email arrives, contact the editorial office.";
+      form.reset();
 
     } catch (error) {
-      message.textContent =
-        "Error: " + error.message;
+      message.textContent = "Error: " + error.message;
     } finally {
       button.disabled = false;
       button.textContent = "Submit Manuscript";
