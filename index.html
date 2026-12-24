@@ -238,6 +238,68 @@ footer p{font-size:13px;margin:7px}
   <p>Articles will appear here after they are officially approved for publication.</p>
 </div>
 
+<script>
+const GRETI_TOC_URL =
+"https://script.google.com/macros/s/AKfycbzZ29sHhvZ_s8bHsHQpCd29iox8vNeaXc9L72M4hKBW0MUDpQ-JcOoCShNsMmU4dE9b/exec";
+
+window.gretiTOC = function(articles) {
+  const container = document.getElementById(
+    "gretiTableOfContents"
+  );
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  if (!articles || articles.length === 0) {
+    const p = document.createElement("p");
+    p.textContent =
+      "The table of contents will be updated after articles are accepted and assigned to an issue.";
+    container.appendChild(p);
+    return;
+  }
+
+  articles.forEach(function(article) {
+    const item = document.createElement("div");
+    item.className = "card";
+    item.style.marginBottom = "15px";
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      article.articleNumber + ". " + article.title;
+
+    const author = document.createElement("p");
+    author.textContent = "Author: " + article.author;
+
+    const issue = document.createElement("p");
+    issue.textContent = "Issue: " + article.issueId;
+
+    item.appendChild(heading);
+    item.appendChild(author);
+    item.appendChild(issue);
+
+    container.appendChild(item);
+  });
+};
+
+(function() {
+  const script = document.createElement("script");
+
+  script.src = GRETI_TOC_URL +
+    "?action=toc&callback=gretiTOC&_=" +
+    Date.now();
+
+  script.onerror = function() {
+    document.getElementById(
+      "gretiTableOfContents"
+    ).textContent =
+      "Unable to load the table of contents.";
+  };
+
+  document.body.appendChild(script);
+})();
+</script>
+
 
       <p>
         <strong>ISSN:</strong> To be assigned
