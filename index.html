@@ -256,27 +256,49 @@ textarea{resize:vertical}
       return;
     }
 
-    articles.forEach(function (article) {
-      const item = document.createElement("article");
-      item.className = "card";
-      item.style.marginBottom = "15px";
+   
+articles.forEach(function (article) {
+  const item = document.createElement("article");
+  item.className = "card";
+  item.style.marginBottom = "15px";
 
-      const heading = document.createElement("h3");
-      heading.textContent =
-        (article.articleNumber ? article.articleNumber + ". " : "") +
-        (article.title || "Untitled article");
+  const heading = document.createElement("h3");
+  heading.textContent =
+    (article.articleNumber ? article.articleNumber + ". " : "") +
+    (article.title || "Untitled article");
 
-      const author = document.createElement("p");
-      author.textContent = "Author: " + (article.author || "Not specified");
+  const author = document.createElement("p");
+  author.textContent =
+    "Author: " + (article.author || "Not specified");
 
-      const issue = document.createElement("p");
-      issue.textContent = "Issue: " + (article.issueId || "Not assigned");
+  const issue = document.createElement("p");
+  issue.textContent =
+    "Issue: " + (article.issueId || "Not assigned");
 
-      item.appendChild(heading);
-      item.appendChild(author);
-      item.appendChild(issue);
-      container.appendChild(item);
-    });
+  item.appendChild(heading);
+  item.appendChild(author);
+  item.appendChild(issue);
+
+  if (article.pdfUrl) {
+    const pdfLink = document.createElement("a");
+    pdfLink.href = article.pdfUrl;
+    pdfLink.textContent = "Download PDF";
+    pdfLink.target = "_blank";
+    pdfLink.rel = "noopener noreferrer";
+    pdfLink.style.display = "inline-block";
+    pdfLink.style.marginTop = "10px";
+    pdfLink.style.padding = "10px 18px";
+    pdfLink.style.background = "#173b68";
+    pdfLink.style.color = "#ffffff";
+    pdfLink.style.borderRadius = "6px";
+    pdfLink.style.textDecoration = "none";
+
+    item.appendChild(pdfLink);
+  }
+
+  container.appendChild(item);
+});
+
   };
 
   const script = document.createElement("script");
