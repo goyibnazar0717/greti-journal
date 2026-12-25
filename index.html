@@ -526,12 +526,12 @@ if (gretiForm) {
     const form = event.currentTarget;
     const button = document.getElementById("gretiSubmitButton");
     const message = document.getElementById("gretiFormMessage");
-    const file = form.elements.manuscript.files[0];
+   const file = form.elements.manuscript.files[0];
 
-    if (!file || !/\\.(doc|docx)$/i.test(file.name)) {
-      message.textContent = "Please select a DOC or DOCX file.";
-      return;
-    }
+if (!file || !/\.(doc|docx)$/i.test(file.name)) {
+  message.textContent = "Please select a DOC or DOCX file.";
+  return;
+}
 
     if (file.size > 8 * 1024 * 1024) {
       message.textContent = "Maximum file size is 8 MB.";
