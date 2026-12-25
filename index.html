@@ -497,12 +497,25 @@ function toggleMenu() {
   if (nav) nav.classList.toggle("open");
 }
 
-function setLanguage(language, button) {
-  document.documentElement.lang = language;
+const fileInput = form.querySelector(
+  'input[type="file"][name="manuscript"]'
+);
 
-  document.querySelectorAll(".languages button").forEach(function (item) {
-    item.classList.remove("active");
-  });
+const file = fileInput && fileInput.files.length
+  ? fileInput.files[0]
+  : null;
+
+if (!file) {
+  message.textContent =
+    "Fayl aniqlanmadi. Word faylni qayta tanlang.";
+  return;
+}
+
+if (!/\.(doc|docx)$/i.test(file.name)) {
+  message.textContent =
+    "Tanlangan fayl formati noto'g'ri: " + file.name;
+  return;
+}
 
   if (button) button.classList.add("active");
 
