@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://goyibnazar0717.github.io/greti-journal/sitemap.xml
